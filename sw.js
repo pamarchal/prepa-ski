@@ -1,7 +1,7 @@
 // Garde l'app disponible hors connexion (salle de sport sans réseau).
 // Répond tout de suite depuis le cache, puis met à jour en arrière-plan :
 // une nouvelle version publiée apparaît au lancement suivant.
-const CACHE = 'prepaski-v1';
+const CACHE = 'prepaski-v2';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon.png'];
 
 self.addEventListener('install', e => {

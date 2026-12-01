@@ -24,11 +24,11 @@ Les données (charges, coches) restent sur chaque téléphone. Ne vide pas les d
 
 ## Ajouter une illustration
 
-Dépose une image nommée `img/<id>-<étape>.png` (étapes 1, 2, 3). Tant qu'une image manque, l'app affiche un cadre vide.
+Toutes les illustrations sont fournies. Pour en remplacer une, dépose une image nommée `img/<id>-<étape>.png` (étapes 1, 2, 3).
 
 | id | exercice |
 |---|---|
-| presse | Presse à cuisses (fournie) |
+| presse | Presse à cuisses |
 | curl | Flexion des jambes |
 | abduction | Abduction des hanches |
 | mollets | Mollets assis |
@@ -38,11 +38,11 @@ Dépose une image nommée `img/<id>-<étape>.png` (étapes 1, 2, 3). Tant qu'une
 | adduction | Adduction des hanches |
 | squat | Squat lent |
 | chaise | Chaise au mur |
-| pont | Pont fessier (fournie) |
+| pont | Pont fessier |
 | transferts | Transferts d'appui |
 | equilibre | Équilibre sur une jambe |
 
-Après avoir ajouté des images, passe `prepaski-v1` à `prepaski-v2` dans `sw.js` pour que les téléphones les récupèrent.
+Après chaque modification, augmente le numéro de `prepaski-v2` dans `sw.js` (v3, v4…) pour que les téléphones récupèrent la nouvelle version.
 
 ## Tester une autre semaine
 

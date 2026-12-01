@@ -122,7 +122,8 @@ a{color:inherit;text-decoration:none;touch-action:manipulation}
 .panel .eyebrow{color:var(--muted)}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:10px 0 4px}
 .tile{background:#f1f2ee;border-radius:8px;padding:6px 4px 9px;text-align:center;font-weight:700;font-size:12.5px;line-height:1.2}
-.tile .ill{height:56px;margin-bottom:6px}
+.tile .ill{margin-bottom:6px}
+.tile .ill.empty{height:70px}
 
 /* Illustrations */
 .ill{display:flex;align-items:center;justify-content:center}
@@ -135,7 +136,9 @@ a{color:inherit;text-decoration:none;touch-action:manipulation}
 .step .sh{display:flex;align-items:center;gap:12px}
 .num{background:var(--navy);color:var(--lime);font-weight:800;font-size:15px;border-radius:6px;padding:4px 7px;min-width:30px;text-align:center}
 .step .sh b{font-size:19px}
-.step .ill{height:140px;margin:10px 0 0}
+.step .ill{margin:10px 0 0}
+.step .ill img{width:100%;max-height:220px}
+.step .ill.empty{height:120px}
 .step .ill.empty{margin:12px 0 10px}
 .step p{border-top:1.5px solid var(--line);margin:0;padding:12px 2px 14px;font-size:15px;line-height:1.4}
 
@@ -208,25 +211,25 @@ const EX = {
   presse: { t:'load', fr:'Presse à cuisses', en:'Seated Leg Press', reps:'10 répétitions', start:'Chariot sans disque',
     steps:[['Installation','Pose les pieds sur la plateforme, jambes fléchies.'],['Poussée','Pousse en gardant les genoux souples.'],['Retour','Replie les jambes en contrôlant le retour.']] },
   curl: { t:'load', fr:'Flexion des jambes', en:'Seated Leg Curl', reps:'10 répétitions', start:'Premier cran de la pile de poids',
-    steps:[['Installation','Règle le boudin juste au-dessus des talons, genoux face à l’axe de la machine.'],['Flexion','Ramène les talons sous le siège sans décoller le dos.'],['Retour','Remonte lentement jusqu’aux jambes presque tendues.']] },
+    steps:[['Installation','Place le rouleau derrière les chevilles.'],['Flexion','Ramène les talons vers le siège.'],['Retour','Laisse remonter le rouleau lentement.']] },
   abduction: { t:'load', fr:'Abduction des hanches', en:'Hip Abduction', reps:'10 répétitions', start:'Premier cran de la pile de poids',
-    steps:[['Installation','Dos calé, coussins contre l’extérieur des genoux.'],['Ouverture','Écarte les genoux sans à-coup.'],['Retour','Referme lentement en gardant la tension.']] },
+    steps:[['Installation','Place les genoux entre les coussins.'],['Ouverture','Écarte les cuisses contre les coussins.'],['Retour','Rapproche les jambes lentement.']] },
   mollets: { t:'load', fr:'Mollets assis', en:'Seated Calf Raise', reps:'12 répétitions', start:'Levier sans disque',
-    steps:[['Installation','Avant des pieds sur la marche, boudin posé sur les cuisses.'],['Montée','Monte sur la pointe des pieds le plus haut possible.'],['Descente','Redescends lentement, talons sous la marche.']] },
+    steps:[['Installation','Place les avant-pieds sur le support.'],['Montée','Soulève les talons.'],['Descente','Redescends les talons lentement.']] },
   presse1: { t:'load', fr:'Presse à une jambe', en:'Single-Leg Press', reps:'8 répétitions par jambe', start:'Chariot sans disque ou premier cran',
     note:'Si la machine ne permet pas le travail à une jambe : presse assise à deux jambes, 8 répétitions au total.',
-    steps:[['Installation','Un pied au centre de la plateforme, l’autre posé au sol.'],['Poussée','Pousse en gardant le genou dans l’axe du pied.'],['Retour','Reviens en contrôlant, puis change de jambe.']] },
+    steps:[['Installation','Place un pied sur la plateforme.'],['Poussée','Pousse avec la jambe en appui.'],['Retour','Reviens lentement, puis change de côté.']] },
   extension: { t:'load', fr:'Extension des jambes', en:'Leg Extension', reps:'10 répétitions', start:'Premier cran de la pile de poids',
-    steps:[['Installation','Dos calé, boudin sur le bas des tibias, genoux face à l’axe.'],['Extension','Tends les jambes sans verrouiller les genoux.'],['Retour','Redescends lentement sans laisser tomber la charge.']] },
-  hanches: { t:'load', fr:'Extension de hanches', en:'Glute Drive · Hip Thrust Machine', reps:'10 répétitions', start:'Levier sans disque ou premier cran, selon le modèle',
-    steps:[['Installation','Haut du dos contre l’appui, ceinture sur les hanches.'],['Poussée','Monte le bassin en serrant les fessiers, sans cambrer.'],['Retour','Redescends en contrôlant le mouvement.']] },
+    steps:[['Installation','Place les tibias derrière le rouleau.'],['Extension','Soulève le rouleau en étendant les jambes.'],['Retour','Redescends le rouleau lentement.']] },
+  hanches: { t:'load', fr:'Extension de hanches', en:'Hip Thrust Machine / Glute Drive', reps:'10 répétitions', start:'Levier sans disque ou premier cran, selon le modèle',
+    steps:[['Installation','Cale le haut du dos sur le dossier.'],['Poussée','Soulève le bassin dans l’axe du tronc.'],['Retour','Ramène le bassin vers le siège.']] },
   adduction: { t:'load', fr:'Adduction des hanches', en:'Hip Adduction', reps:'10 répétitions', start:'Premier cran de la pile de poids',
     steps:[['Installation','Dos calé, coussins contre l’intérieur des genoux.'],['Fermeture','Rapproche les genoux sans à-coup.'],['Retour','Rouvre lentement en gardant la tension.']] },
-  squat: { t:'body', fr:'Squat lent', en:'Bodyweight Squat', rx:w=>`${sets(w)} × 8`, steps:['Pieds largeur de hanches','Descends en 3 secondes','Remonte en poussant'] },
-  chaise: { t:'body', fr:'Chaise au mur', en:'Wall Sit', rx:w=>`${sets(w)} × 20 s`, steps:['Dos plaqué au mur','Fléchis sans dépasser 90°','Tiens la position'] },
+  squat: { t:'body', fr:'Squat lent', en:'Bodyweight Squat', rx:w=>`${sets(w)} × 8`, steps:['Appui sur les deux pieds','Recule les hanches','Pousse pour te relever'] },
+  chaise: { t:'body', fr:'Chaise au mur', en:'Wall Sit', rx:w=>`${sets(w)} × 20 s`, steps:['Dos au mur, pieds avancés','Glisse le dos vers le bas','Tiens la position'] },
   pont: { t:'body', fr:'Pont fessier', en:'Glute Bridge', rx:w=>`${sets(w)} × 10`, steps:['Pieds au sol','Lève le bassin','Redescends'] },
-  transferts: { t:'body', fr:'Transferts d’appui', en:'Lateral Weight Shift', rx:w=>`${sets(w)} × 8 / côté`, steps:['Pieds écartés','Fléchis sur une jambe','Passe sur l’autre'] },
-  equilibre: { t:'body', fr:'Équilibre sur une jambe', en:'Single-Leg Balance', rx:()=>'20 s / côté', steps:['Pied bien ancré','Lève l’autre genou','Tiens, puis change'] },
+  transferts: { t:'body', fr:'Transferts d’appui', en:'Lateral Weight Shift', rx:w=>`${sets(w)} × 8 / côté`, steps:['Pieds écartés au sol','Poids vers un pied','Change de côté'] },
+  equilibre: { t:'body', fr:'Équilibre sur une jambe', en:'Single-Leg Balance', rx:()=>'20 s / côté', steps:['Un pied ancré au sol','Lève le genou opposé','Tiens, puis change'] },
   cardio: { t:'cardio', fr:'Vélo stationnaire', en:'Stationary Bike' }
 };
 
