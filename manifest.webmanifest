@@ -1,0 +1,11 @@
+{
+  "name": "Prépa Ski",
+  "short_name": "Prépa Ski",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f2ee",
+  "theme_color": "#13263b",
+  "icons": [{ "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }]
+}
